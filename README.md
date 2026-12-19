@@ -1,4 +1,4 @@
-Every men's Test, one-day international and T20 international with ball-by-ball data on Cricsheet, about 7,200 matches since 2002, with result, margin and toss. Draws have become less common in Test cricket: 12% of Tests in 2020-2025, against 20% in the 2010s. From Cricsheet.
+Draws have become less common in Test cricket: 12% of Tests in 2020-2025, against 20% in the 2010s. Every men's Test, one-day international and T20 international with ball-by-ball data on Cricsheet, about 7,200 matches since 2002, with result, margin and toss. From Cricsheet.
 
 This is a frozen snapshot, retrieved on 19 December 2026 (see Upkeep).
 

@@ -1,7 +1,7 @@
 {
   "name": "cricket-results",
   "title": "International cricket results",
-  "description": "Every men's Test, one-day international and T20 international with ball-by-ball data on Cricsheet, about 7,200 matches since 2002, with result, margin and toss. Draws have become less common in Test cricket: 12% of Tests in 2020-2025, against 20% in the 2010s.",
+  "description": "Draws have become less common in Test cricket: 12% of Tests in 2020-2025, against 20% in the 2010s. Every men's Test, one-day international and T20 international with ball-by-ball data on Cricsheet, about 7,200 matches since 2002, with result, margin and toss.",
   "keywords": [
     "cricket results",
     "test cricket results",
