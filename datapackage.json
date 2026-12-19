@@ -1,0 +1,249 @@
+{
+  "name": "cricket-results",
+  "title": "International cricket results",
+  "description": "Every men's Test, one-day international and T20 international with ball-by-ball data on Cricsheet, about 7,200 matches since 2002, with result, margin and toss. Draws have become less common in Test cricket: 12% of Tests in 2020-2025, against 20% in the 2010s.",
+  "keywords": [
+    "cricket results",
+    "test cricket results",
+    "odi results",
+    "t20 international results",
+    "cricket match data",
+    "cricsheet"
+  ],
+  "licenses": [
+    {
+      "name": "ODC-BY-1.0",
+      "title": "Open Data Commons Attribution License 1.0. Source: Cricsheet (cricsheet.org).",
+      "path": "https://opendatacommons.org/licenses/by/1-0/"
+    }
+  ],
+  "sources": [
+    {
+      "title": "Cricsheet: men's Test, ODI and T20I match data (JSON, format 1.3)",
+      "path": "https://cricsheet.org/downloads/"
+    },
+    {
+      "title": "Cricsheet licensing",
+      "path": "https://cricsheet.org/licensing/"
+    }
+  ],
+  "upkeep": {
+    "mode": "frozen",
+    "snapshot": "2026-12-19"
+  },
+  "status": "enriched",
+  "resources": [
+    {
+      "path": "data/cricket-matches.csv",
+      "name": "matches",
+      "title": "Men's international cricket matches: Tests, ODIs and T20Is",
+      "mediatype": "text/csv",
+      "format": "csv",
+      "encoding": "utf-8",
+      "schema": {
+        "primaryKey": [
+          "match_id"
+        ],
+        "fields": [
+          {
+            "name": "match_id",
+            "type": "string",
+            "description": "Cricsheet match id."
+          },
+          {
+            "name": "format",
+            "type": "string",
+            "description": "Test, ODI or T20I.",
+            "constraints": {
+              "enum": [
+                "Test",
+                "ODI",
+                "T20I"
+              ]
+            }
+          },
+          {
+            "name": "start_date",
+            "type": "date",
+            "description": "First day of the match."
+          },
+          {
+            "name": "end_date",
+            "type": "date",
+            "description": "Last day of the match (same as start for one-day matches)."
+          },
+          {
+            "name": "season",
+            "type": "string",
+            "description": "Season as given by Cricsheet, e.g. 2026/27."
+          },
+          {
+            "name": "team_1",
+            "type": "string",
+            "description": "First team listed."
+          },
+          {
+            "name": "team_2",
+            "type": "string",
+            "description": "Second team listed."
+          },
+          {
+            "name": "venue",
+            "type": "string",
+            "description": "Ground."
+          },
+          {
+            "name": "city",
+            "type": "string",
+            "description": "City (empty where Cricsheet gives none)."
+          },
+          {
+            "name": "event",
+            "type": "string",
+            "description": "Series or tournament name."
+          },
+          {
+            "name": "toss_winner",
+            "type": "string",
+            "description": "Team that won the toss."
+          },
+          {
+            "name": "toss_decision",
+            "type": "string",
+            "description": "bat or field."
+          },
+          {
+            "name": "result",
+            "type": "string",
+            "description": "win, draw, tie or no result.",
+            "constraints": {
+              "enum": [
+                "win",
+                "draw",
+                "tie",
+                "no result"
+              ]
+            }
+          },
+          {
+            "name": "winner",
+            "type": "string",
+            "description": "Winning team (for ties decided by a super over or bowl-out, the team that won it)."
+          },
+          {
+            "name": "margin_runs",
+            "type": "integer",
+            "description": "Winning margin in runs, where the side batting first won."
+          },
+          {
+            "name": "margin_wickets",
+            "type": "integer",
+            "description": "Winning margin in wickets, where the side batting second won."
+          },
+          {
+            "name": "by_innings",
+            "type": "boolean",
+            "description": "true if the win was by an innings (Tests)."
+          },
+          {
+            "name": "method",
+            "type": "string",
+            "description": "D/L for results decided by the Duckworth-Lewis(-Stern) method; Awarded for awarded matches."
+          },
+          {
+            "name": "player_of_match",
+            "type": "string",
+            "description": "Player(s) of the match, as named by Cricsheet."
+          }
+        ]
+      }
+    }
+  ],
+  "views": [
+    {
+      "name": "test-draws",
+      "title": "Test cricket draws became less common: 12% of Tests in 2020-2025, against 20% in the 2010s",
+      "description": "Share of men's Test matches ending in a draw, by year, 2007-2026 (2026 to mid-December), from Cricsheet's matches (coverage before 2007 is incomplete; Afghanistan's matches are withheld by Cricsheet). In 2024 only 2 of 50 Tests were drawn.",
+      "resources": [
+        "matches"
+      ],
+      "specType": "vega-lite",
+      "spec": {
+        "width": "container",
+        "height": 320,
+        "transform": [
+          {
+            "filter": "datum.format === 'Test'"
+          },
+          {
+            "calculate": "toNumber(slice(datum.start_date, 0, 4))",
+            "as": "yr"
+          },
+          {
+            "filter": "datum.yr >= 2007"
+          },
+          {
+            "calculate": "datum.result === 'draw' ? 1 : 0",
+            "as": "draw"
+          },
+          {
+            "aggregate": [
+              {
+                "op": "mean",
+                "field": "draw",
+                "as": "share"
+              },
+              {
+                "op": "count",
+                "as": "tests"
+              }
+            ],
+            "groupby": [
+              "yr"
+            ]
+          },
+          {
+            "calculate": "datum.share * 100",
+            "as": "pct"
+          }
+        ],
+        "mark": {
+          "type": "bar",
+          "color": "#111827"
+        },
+        "encoding": {
+          "x": {
+            "field": "yr",
+            "type": "ordinal",
+            "title": null,
+            "axis": {
+              "labelAngle": 0,
+              "labelExpr": "datum.label % 5 === 0 ? datum.label : ''"
+            }
+          },
+          "y": {
+            "field": "pct",
+            "type": "quantitative",
+            "title": "Tests drawn (%)"
+          },
+          "tooltip": [
+            {
+              "field": "yr",
+              "title": "Year"
+            },
+            {
+              "field": "pct",
+              "title": "% drawn",
+              "type": "quantitative",
+              "format": ".0f"
+            },
+            {
+              "field": "tests",
+              "title": "Tests"
+            }
+          ]
+        }
+      }
+    }
+  ]
+}
